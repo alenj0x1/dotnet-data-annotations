@@ -1,5 +1,5 @@
-using DotnetDataAnnotations.WebApi.Models.Requests.User;
-using DotnetDataAnnotations.WebApi.Models.Responses;
+using DotnetDataAnnotations.WebApi.Common.Primitives;
+using DotnetDataAnnotations.WebApi.Common.Results;
 using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,13 +12,8 @@ builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {
     options.InvalidModelStateResponseFactory = (errorContext) =>
     {
-        var errors = errorContext.ModelState.Values.SelectMany(e => e.Errors.Select(m => m.ErrorMessage)).ToList();
-        var response = new GenericResponse<string>()
-        {
-            Ok = false,
-            Message = "Ha ocurrido un error",
-            Errors = errors
-        };
+        var errors = errorContext.ModelState.Values.SelectMany(v => v.Errors.Select(err => new Error("validation", err.ErrorMessage, ErrorType.Validation))).ToArray();
+        var response = ServiceResult<Unit>.Failure(errors);
 
         return new BadRequestObjectResult(response);
     };
