@@ -11,6 +11,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Common\Factories\" />
     <Folder Include="Controllers\" />
     <Folder Include="Models\" />
     <Folder Include="Models\Requests\" />
